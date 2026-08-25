@@ -14,7 +14,9 @@
 		4F3A00012CC0000100000001 /* BluetoothController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00002CC0000100000001 /* BluetoothController.swift */; };
 		4F3A00032CC0000100000001 /* BluetoothDeviceMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00022CC0000100000001 /* BluetoothDeviceMenuItem.swift */; };
 		4F3A00052CC0000100000001 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00042CC0000100000001 /* Preferences.swift */; };
+		4F3A00072CC0000100000001 /* DeviceDisconnectCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00062CC0000100000001 /* DeviceDisconnectCoordinator.swift */; };
 		4F3B00022CC0000200000001 /* BluesnoozeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3B00012CC0000200000001 /* BluesnoozeTests.swift */; };
+		4F3B000E2CC0000200000001 /* DeviceDisconnectCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3B000D2CC0000200000001 /* DeviceDisconnectCoordinatorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,8 +39,10 @@
 		4F3A00002CC0000100000001 /* BluetoothController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothController.swift; sourceTree = "<group>"; };
 		4F3A00022CC0000100000001 /* BluetoothDeviceMenuItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothDeviceMenuItem.swift; sourceTree = "<group>"; };
 		4F3A00042CC0000100000001 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		4F3A00062CC0000100000001 /* DeviceDisconnectCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDisconnectCoordinator.swift; sourceTree = "<group>"; };
 		4F3B00012CC0000200000001 /* BluesnoozeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluesnoozeTests.swift; sourceTree = "<group>"; };
 		4F3B00032CC0000200000001 /* BluesnoozeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BluesnoozeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4F3B000D2CC0000200000001 /* DeviceDisconnectCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDisconnectCoordinatorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +87,7 @@
 			children = (
 				4F229ABD243CC29500B1784C /* AppDelegate.swift */,
 				4F3A00002CC0000100000001 /* BluetoothController.swift */,
+				4F3A00062CC0000100000001 /* DeviceDisconnectCoordinator.swift */,
 				4F3A00022CC0000100000001 /* BluetoothDeviceMenuItem.swift */,
 				4F3A00042CC0000100000001 /* Preferences.swift */,
 				4F229ABF243CC29600B1784C /* Assets.xcassets */,
@@ -97,6 +102,7 @@
 			isa = PBXGroup;
 			children = (
 				4F3B00012CC0000200000001 /* BluesnoozeTests.swift */,
+				4F3B000D2CC0000200000001 /* DeviceDisconnectCoordinatorTests.swift */,
 			);
 			path = BluesnoozeTests;
 			sourceTree = "<group>";
@@ -214,6 +220,7 @@
 			files = (
 				4F229ABE243CC29500B1784C /* AppDelegate.swift in Sources */,
 				4F3A00012CC0000100000001 /* BluetoothController.swift in Sources */,
+				4F3A00072CC0000100000001 /* DeviceDisconnectCoordinator.swift in Sources */,
 				4F3A00032CC0000100000001 /* BluetoothDeviceMenuItem.swift in Sources */,
 				4F3A00052CC0000100000001 /* Preferences.swift in Sources */,
 			);
@@ -224,6 +231,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4F3B00022CC0000200000001 /* BluesnoozeTests.swift in Sources */,
+				4F3B000E2CC0000200000001 /* DeviceDisconnectCoordinatorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
