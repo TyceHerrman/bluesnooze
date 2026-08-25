@@ -2,6 +2,7 @@ strict: true
 
 included:
   - Bluesnooze
+  - BluesnoozeTests
 
 excluded:
   - build

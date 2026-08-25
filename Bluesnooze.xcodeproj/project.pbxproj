@@ -14,7 +14,18 @@
 		4F3A00012CC0000100000001 /* BluetoothController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00002CC0000100000001 /* BluetoothController.swift */; };
 		4F3A00032CC0000100000001 /* BluetoothDeviceMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00022CC0000100000001 /* BluetoothDeviceMenuItem.swift */; };
 		4F3A00052CC0000100000001 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A00042CC0000100000001 /* Preferences.swift */; };
+		4F3B00022CC0000200000001 /* BluesnoozeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3B00012CC0000200000001 /* BluesnoozeTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4F3B00092CC0000200000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4F229AB2243CC29500B1784C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4F229AB9243CC29500B1784C;
+			remoteInfo = Bluesnooze;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		4F229ABA243CC29500B1784C /* Bluesnooze.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bluesnooze.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -26,6 +37,8 @@
 		4F3A00002CC0000100000001 /* BluetoothController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothController.swift; sourceTree = "<group>"; };
 		4F3A00022CC0000100000001 /* BluetoothDeviceMenuItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothDeviceMenuItem.swift; sourceTree = "<group>"; };
 		4F3A00042CC0000100000001 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		4F3B00012CC0000200000001 /* BluesnoozeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluesnoozeTests.swift; sourceTree = "<group>"; };
+		4F3B00032CC0000200000001 /* BluesnoozeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BluesnoozeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +50,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4F3B00062CC0000200000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -44,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				4F229ABC243CC29500B1784C /* Bluesnooze */,
+				4F3B00002CC0000200000001 /* BluesnoozeTests */,
 				4F229ABB243CC29500B1784C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -52,6 +73,7 @@
 			isa = PBXGroup;
 			children = (
 				4F229ABA243CC29500B1784C /* Bluesnooze.app */,
+				4F3B00032CC0000200000001 /* BluesnoozeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,6 +91,14 @@
 				4F229AC5243CC29600B1784C /* Bluesnooze.entitlements */,
 			);
 			path = Bluesnooze;
+			sourceTree = "<group>";
+		};
+		4F3B00002CC0000200000001 /* BluesnoozeTests */ = {
+			isa = PBXGroup;
+			children = (
+				4F3B00012CC0000200000001 /* BluesnoozeTests.swift */,
+			);
+			path = BluesnoozeTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,6 +125,25 @@
 			productReference = 4F229ABA243CC29500B1784C /* Bluesnooze.app */;
 			productType = "com.apple.product-type.application";
 		};
+		4F3B00042CC0000200000001 /* BluesnoozeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F3B000C2CC0000200000001 /* Build configuration list for PBXNativeTarget "BluesnoozeTests" */;
+			buildPhases = (
+				4F3B00052CC0000200000001 /* Sources */,
+				4F3B00062CC0000200000001 /* Frameworks */,
+				4F3B00072CC0000200000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4F3B00082CC0000200000001 /* PBXTargetDependency */,
+				969F90D6303D0B29005272D3 /* PBXTargetDependency */,
+			);
+			name = BluesnoozeTests;
+			productName = BluesnoozeTests;
+			productReference = 4F3B00032CC0000200000001 /* BluesnoozeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -109,6 +158,10 @@
 					4F229AB9243CC29500B1784C = {
 						CreatedOnToolsVersion = 11.1;
 						LastSwiftMigration = 1110;
+					};
+					4F3B00042CC0000200000001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 4F229AB9243CC29500B1784C;
 					};
 				};
 			};
@@ -128,9 +181,10 @@
 			productRefGroup = 4F229ABB243CC29500B1784C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (
-				4F229AB9243CC29500B1784C /* Bluesnooze */,
-			);
+				targets = (
+					4F229AB9243CC29500B1784C /* Bluesnooze */,
+					4F3B00042CC0000200000001 /* BluesnoozeTests */,
+				);
 		};
 /* End PBXProject section */
 
@@ -141,6 +195,13 @@
 			files = (
 				4F229AC0243CC29600B1784C /* Assets.xcassets in Resources */,
 				4F229AC3243CC29600B1784C /* MainMenu.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F3B00072CC0000200000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -158,10 +219,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4F3B00052CC0000200000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F3B00022CC0000200000001 /* BluesnoozeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		4F3B00082CC0000200000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4F229AB9243CC29500B1784C /* Bluesnooze */;
+			targetProxy = 4F3B00092CC0000200000001 /* PBXContainerItemProxy */;
+		};
 		969F90D5303D0B29005272D3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 969F90D4303D0B29005272D3 /* SwiftLintBuildToolPlugin */;
+		};
+		969F90D6303D0B29005272D3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = 969F90D4303D0B29005272D3 /* SwiftLintBuildToolPlugin */;
 		};
@@ -319,7 +397,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tyceherrman.Bluesnooze;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -343,11 +421,39 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tyceherrman.Bluesnooze;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4F3B000A2CC0000200000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tyceherrman.BluesnoozeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bluesnooze.app/Contents/MacOS/Bluesnooze";
+			};
+			name = Debug;
+		};
+		4F3B000B2CC0000200000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tyceherrman.BluesnoozeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bluesnooze.app/Contents/MacOS/Bluesnooze";
 			};
 			name = Release;
 		};
@@ -368,6 +474,15 @@
 			buildConfigurations = (
 				4F229AC9243CC29600B1784C /* Debug */,
 				4F229ACA243CC29600B1784C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4F3B000C2CC0000200000001 /* Build configuration list for PBXNativeTarget "BluesnoozeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F3B000A2CC0000200000001 /* Debug */,
+				4F3B000B2CC0000200000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
