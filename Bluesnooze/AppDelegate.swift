@@ -124,10 +124,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             )
 
             let selectedAddresses = Set(Preferences.devicesToDisconnect)
-            let disconnected = paired.filter { selectedAddresses.contains($0.addressString) }
-            disconnected.forEach(bluetooth.disconnect)
-
-            bluetooth.waitForDisconnect(devices: disconnected, retryInterval: 0.5, timeout: 5)
+            let devicesToDisconnect = paired.filter {
+                selectedAddresses.contains($0.addressString)
+            }
+            bluetooth.disconnectAndWait(devices: devicesToDisconnect, timeout: 5)
         } else {
             bluetooth.setPower(false)
         }

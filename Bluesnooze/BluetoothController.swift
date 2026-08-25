@@ -17,6 +17,7 @@ final class BluetoothController: NSObject {
         category: "bluetooth"
     )
     private let powerAPI = BluetoothPowerAPI()
+    private let disconnectCoordinator = DeviceDisconnectCoordinator()
 
     private let wakeReconnectDelays: [TimeInterval] = [0, 0.5, 1.5, 3.0]
     private let pendingReconnectTimeout: TimeInterval = 15
@@ -47,11 +48,34 @@ final class BluetoothController: NSObject {
         return all.filter { $0.getServiceRecord(for: pnpUUID) != nil }
     }
 
-    func disconnect(_ device: IOBluetoothDevice) {
-        guard device.isConnected() else { return }
-        let name = device.nameOrAddress ?? device.addressString ?? "Unknown device"
-        let success = device.closeConnection() == kIOReturnSuccess
-        logger.log("Disconnect \(name, privacy: .public): success=\(success, privacy: .public)")
+    func disconnectAndWait(devices: [IOBluetoothDevice], timeout: TimeInterval) {
+        let adapters = devices.compactMap(IOBluetoothDisconnectDevice.init)
+        let devicesByAddress = Dictionary(
+            devices.compactMap { device in
+                device.addressString.map { ($0, device) }
+            },
+            uniquingKeysWith: { first, _ in first }
+        )
+
+        for result in disconnectCoordinator.disconnectAndWait(
+            devices: adapters,
+            timeout: timeout
+        ) {
+            let device = devicesByAddress[result.address]
+            let name = device?.nameOrAddress ?? result.address
+            switch result.outcome {
+            case .disconnected:
+                logger.log("Disconnect \(name, privacy: .public): disconnected")
+            case .closeRequestFailed(let status):
+                logger.error(
+                    "Disconnect \(name, privacy: .public): close request failed, status=\(status, privacy: .public)"
+                )
+            case .timedOut:
+                logger.error(
+                    "Disconnect \(name, privacy: .public): timed out while still connected"
+                )
+            }
+        }
     }
 
     func scheduleReconnect(addresses: [String]) {
@@ -82,23 +106,6 @@ final class BluetoothController: NSObject {
                     self.wakeReconnectGeneration += 1
                 }
             }
-        }
-    }
-
-    func waitForDisconnect(
-        devices: [IOBluetoothDevice],
-        retryInterval: TimeInterval,
-        timeout: TimeInterval
-    ) {
-        guard !devices.isEmpty else { return }
-        let deadline = Date().addingTimeInterval(timeout)
-        let interval = min(retryInterval, timeout)
-        while devices.contains(where: { $0.isConnected() }) {
-            if Date() >= deadline {
-                logger.info("Timed out waiting for devices to disconnect")
-                return
-            }
-            Thread.sleep(forTimeInterval: interval)
         }
     }
 
@@ -152,6 +159,60 @@ final class BluetoothController: NSObject {
         }
         pendingReconnectDeadlines.removeValue(forKey: addressString)
         return false
+    }
+}
+
+private final class IOBluetoothDisconnectDevice: DisconnectDevice {
+    let address: String
+
+    private let device: IOBluetoothDevice
+
+    init?(device: IOBluetoothDevice) {
+        guard let address = device.addressString else { return nil }
+        self.address = address
+        self.device = device
+    }
+
+    func isConnected() -> Bool {
+        device.isConnected()
+    }
+
+    func registerForDisconnect(_ handler: @escaping () -> Void) -> DisconnectRegistration? {
+        let registration = IOBluetoothDisconnectRegistration(handler: handler)
+        return registration.register(device: device) ? registration : nil
+    }
+
+    func closeConnection() -> IOReturn {
+        device.closeConnection()
+    }
+}
+
+private final class IOBluetoothDisconnectRegistration: NSObject, DisconnectRegistration {
+    private let handler: () -> Void
+    private var notification: IOBluetoothUserNotification?
+
+    init(handler: @escaping () -> Void) {
+        self.handler = handler
+    }
+
+    func register(device: IOBluetoothDevice) -> Bool {
+        notification = device.register(
+            forDisconnectNotification: self,
+            selector: #selector(notification(_:fromDevice:))
+        )
+        return notification != nil
+    }
+
+    func unregister() {
+        notification?.unregister()
+        notification = nil
+    }
+
+    @objc private func notification(
+        _ notification: IOBluetoothUserNotification,
+        fromDevice device: IOBluetoothDevice
+    ) {
+        handler()
     }
 }
 
