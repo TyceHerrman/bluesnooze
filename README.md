@@ -75,9 +75,9 @@ This fork is also a cleanup of the project itself:
   - `BluetoothController.swift`
   - `BluetoothDeviceMenuItem.swift`
   - `Preferences.swift`
-- Added SwiftLint locally and in CI.
-- Added a small `Makefile` for local development.
-- Added GitHub Actions CI for linting and building.
+- Integrated SwiftLint through Xcode's Swift Package Manager build and
+  command plugins.
+- Added GitHub Actions CI for Swift Package resolution and Xcode builds.
 - Bumped the minimum macOS version to 13.
 
 ## Settings
@@ -105,9 +105,13 @@ You can also build it yourself:
 ```sh
 git clone https://github.com/mre/bluesnooze.git
 cd bluesnooze
-make bootstrap
-make build
+open Bluesnooze.xcodeproj
 ```
+
+Xcode resolves the package dependencies automatically. Select the
+**Bluesnooze** scheme and **My Mac**, then build with **Product > Build**
+or <kbd>Command</kbd>-<kbd>B</kbd>. On the first build, Xcode asks you to
+trust and enable the SwiftLint build-tool plugin.
 
 The built `.app` will be in
 `~/Library/Developer/Xcode/DerivedData/Bluesnooze-*/Build/Products/Debug/`.
@@ -139,24 +143,22 @@ carry over.
 
 ## Development
 
-Install local tools:
+Open `Bluesnooze.xcodeproj` in Xcode and build with
+<kbd>Command</kbd>-<kbd>B</kbd>. The `SwiftLintBuildToolPlugin` runs
+automatically as part of every build. SwiftLint warnings fail the build
+because strict mode is enabled in `.swiftlint.yml`.
 
-```sh
-make bootstrap
-```
+To apply SwiftLint's automatic fixes:
 
-Run linting and build locally:
+1. Select the Bluesnooze project in the Project navigator.
+2. Choose **File > Packages > SwiftLint Command Plugin**.
+3. Select the Bluesnooze target, enter `--fix` in the arguments field,
+   and run the command.
+4. Approve source-file write access when Xcode asks, then build again to
+   check for violations that cannot be fixed automatically.
 
-```sh
-make lint
-make build
-```
-
-Run the same checks CI runs:
-
-```sh
-make ci
-```
+SwiftLint is downloaded with the other Swift package dependencies; no
+separate Homebrew installation is required.
 
 ## Logs
 
